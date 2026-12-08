@@ -37,7 +37,7 @@ body{margin:0;background:radial-gradient(120% 90% at 50% 40%,var(--bg2),var(--bg
 </head>
 <body>
 <style>
-.stage{width:min(94vw,660px,calc((100vh - 150px) * 1.3456));display:flex;flex-direction:column;align-items:center;gap:16px}
+.stage{width:min(94vw,660px,calc((100vh - 250px) * 1.3456));display:flex;flex-direction:column;align-items:center;gap:16px}
 .card{position:relative;width:100%;aspect-ratio:1600/1189;cursor:pointer;touch-action:pan-y;container-type:inline-size;user-select:none}
 .page{position:absolute;inset:0;transition:transform 1.15s cubic-bezier(.45,.05,.25,1),opacity .85s ease;will-change:transform,opacity;opacity:0;pointer-events:none}
 .page.on{opacity:1;pointer-events:auto}
@@ -91,8 +91,8 @@ body{margin:0;background:radial-gradient(120% 90% at 50% 40%,var(--bg2),var(--bg
 .dots{display:flex;gap:10px}
 .dots i{width:8px;height:8px;border-radius:50%;border:1px solid var(--soft);transition:background .4s}
 .dots i.on{background:var(--soft)}
-.hint{margin:0;font-size:14px;letter-spacing:.04em;color:var(--soft);opacity:0;animation:fade 1s ease 1.6s forwards;min-height:20px}
-.credit{position:fixed;bottom:6px;left:0;right:0;text-align:center;font-size:13px;color:var(--soft);opacity:.35;margin:0}
+.hint{margin:0;font-size:15px;text-align:center;letter-spacing:.04em;color:var(--soft);opacity:0;animation:fade 1s ease 1.6s forwards;min-height:20px}
+.soz{margin:6px 0 0;max-width:30ch;text-wrap:balance;padding:0 12px;text-align:center;font-family:"Great Vibes",cursive;font-size:clamp(22px,5.6vw,30px);line-height:1.3;color:var(--ink);opacity:0;animation:fade 1.2s ease 2s forwards}
 @keyframes fade{to{opacity:.9}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
@@ -101,10 +101,11 @@ body{margin:0;background:radial-gradient(120% 90% at 50% 40%,var(--bg2),var(--bg
 <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
 <button type="button" id="next" aria-label="Sonraki sayfa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
 </div>
-<p class="hint" id="hint">Davetiyeyi açmak için dokunun</p>
+<p class="hint" id="hint">Davetiyeyi açmak için yelpazeye dokunun</p>
+<p class="soz">Ellerimize kına, gönlümüze sevinç yakacağımız bu gecede sizleri de aramızda görmekten mutluluk duyarız.</p>
 <p class="sr" aria-live="polite" id="live"></p>
 </main>
-<p class="credit">Yazı tipi: Coco Gothic, Zetafonts</p>
+<!-- Yazı tipi: Coco Gothic, Zetafonts (zetafonts.com) — kişisel kullanım lisansı -->
 <script>
 {
 const ADDR='Çakılharmanlar Cad., Harmancık Mah. Samuray Sk. No:60 Meram/Konya';
@@ -123,7 +124,7 @@ const tick=()=>{let s=Math.max(0,Math.floor((TARGET-new Date())/1000));
 tick();const timer=setInterval(tick,15000);
 const pages=[document.getElementById('p1'),document.getElementById('p2'),document.getElementById('p3')];
 const dots=document.querySelectorAll('.dots i'),hint=document.getElementById('hint'),live=document.getElementById('live');
-const HINTS=['Davetiyeyi açmak için dokunun','Devamı için dokunun','Başa dönmek için dokunun'];
+const HINTS=['Davetiyeyi açmak için yelpazeye dokunun','Devamını görmek için yelpazeye dokunun','Başa dönmek için yelpazeye dokunun'];
 const NAMES=['Ön yüz','Davet bilgileri','Geri sayım ve konum'];
 let step=0,busy=false;const ang=[0,0,0];
 const mod=(n,m)=>((n%m)+m)%m;
